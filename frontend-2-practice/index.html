@@ -1,14 +1,92 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
-    </div>
-  </body>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">СHOP-СHOP</div>
+        <nav class="nav">
+            <a href="#">УСЛУГИ</a>
+            <a href="#">МАСТЕРА</a>
+            <a href="#">ОТЗЫВЫ</a>
+            <a href="#">КОНТАКТЫ</a>
+            <a href="#" class="btn-nav">ЗАПИСАТЬСЯ</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="progress">
+            <div class="step done">1</div>
+            <div class="line done"></div>
+            <div class="step done">2</div>
+            <div class="line done"></div>
+            <div class="step active">
+                3
+                <span class="step-text">ВЫБОР ДАТЫ</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">4</div>
+            <div class="line"></div>
+            <div class="step">5</div>
+        </div>
+
+        <section class="booking">
+            <h1 class="title">КОГДА ВАМ УДОБНО?</h1>
+
+            <div class="content">
+                <div class="calendar">
+                    <div class="cal-header">
+                        <h2 id="currentMonthYear"></h2>
+                        <div class="arrows">
+                            <button class="arrow" id="prevMonth">&lt;</button>
+                            <button class="arrow" id="nextMonth">&gt;</button>
+                        </div>
+                    </div>
+                    <div class="cal-grid" id="calendarGrid"></div>
+                </div>
+
+                <div class="time">
+                    <h2>Доступное время</h2>
+                    <div class="time-grid" id="timeGrid"></div>
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div class="selected">
+                    <span id="selectedTimeDisplay">ВЫБРАННОЕ ВРЕМЯ</span>
+                </div>
+                <button class="btn-submit">ПРОДОЛЖИТЬ</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <div class="footer-logo">СHOP-СHOP</div>
+                <p>Дружелюбное описание услуг</p>
+            </div>
+            <div class="footer-col">
+                <h3>КОНТАКТЫ</h3>
+                <p>ул. Садовая, 15, Москва</p>
+                <p>+7 (495) 123-45-67</p>
+            </div>
+            <div class="footer-col">
+                <h3>РЕЖИМ РАБОТЫ</h3>
+                <p>Пн-Пт: 9:00 – 21:00</p>
+                <p>Сб-Вс: 10:00 – 19:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Все права защищены</p>
+            <a href="#">Политика конфиденциальности</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
