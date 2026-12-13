@@ -1,26 +1,139 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">СHOP-СHOP</div>
+        <nav class="nav">
+            <a href="#">УСЛУГИ</a>
+            <a href="#">МАСТЕРА</a>
+            <a href="#">ОТЗЫВЫ</a>
+            <a href="#">КОНТАКТЫ</a>
+            <a href="#" class="btn-nav">ЗАПИСАТЬСЯ</a>
+        </nav>
+    </header>
 
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
+    <main class="main">
+        <div class="progress">
+            <div class="step done">1</div>
+            <div class="line done"></div>
+            <div class="step done">2</div>
+            <div class="line done"></div>
+            <div class="step active">
+                3
+                <span class="step-text">ВЫБОР ДАТЫ</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">4</div>
+            <div class="line"></div>
+            <div class="step">5</div>
+        </div>
 
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
+        <section class="booking">
+            <h1 class="title">КОГДА ВАМ УДОБНО?</h1>
 
-    <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
-    </div>
-  </body>
+            <div class="content">
+                <div class="calendar">
+                    <div class="cal-header">
+                        <h2>Июнь 2025</h2>
+                        <div class="arrows">
+                            <button class="arrow">&lt;</button>
+                            <button class="arrow">&gt;</button>
+                        </div>
+                    </div>
+                    <div class="cal-grid">
+                        <div class="weekday">Пн</div>
+                        <div class="weekday">Вт</div>
+                        <div class="weekday">Ср</div>
+                        <div class="weekday">Чт</div>
+                        <div class="weekday">Пт</div>
+                        <div class="weekday">Сб</div>
+                        <div class="weekday">Вс</div>
+                        
+                        <div class="day muted">26</div>
+                        <div class="day muted">27</div>
+                        <div class="day muted">28</div>
+                        <div class="day muted">29</div>
+                        <div class="day muted">30</div>
+                        <div class="day muted">31</div>
+                        <div class="day">1</div>
+                        
+                        <div class="day">2</div>
+                        <div class="day">3</div>
+                        <div class="day">4</div>
+                        <div class="day">5</div>
+                        <div class="day">6</div>
+                        <div class="day">7</div>
+                        <div class="day">8</div>
+                        
+                        <div class="day">9</div>
+                        <div class="day">10</div>
+                        <div class="day">11</div>
+                        <div class="day">12</div>
+                        <div class="day">13</div>
+                        <div class="day">14</div>
+                        <div class="day">15</div>
+                        
+                        <div class="day">16</div>
+                        <div class="day">17</div>
+                        <div class="day">18</div>
+                        <div class="day">19</div>
+                        <div class="day">20</div>
+                        <div class="day">21</div>
+                        <div class="day">22</div>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <h2>Доступное время</h2>
+                    <div class="time-grid">
+                        <button class="slot">10:00</button>
+                        <button class="slot booked">11:00<span>Занято</span></button>
+                        <button class="slot">12:00</button>
+                        <button class="slot booked">13:00<span>Занято</span></button>
+                        <button class="slot">14:00</button>
+                        <button class="slot">15:00</button>
+                        <button class="slot">16:00</button>
+                        <button class="slot">17:00</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div class="selected">
+                    <span>ВЫБРАННОЕ ВРЕМЯ</span>
+                </div>
+                <button class="btn-submit">ПРОДОЛЖИТЬ</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <div class="footer-logo">СHOP-СHOP</div>
+                <p>Дружелюбное описание услуг</p>
+            </div>
+            <div class="footer-col">
+                <h3>КОНТАКТЫ</h3>
+                <p>ул. Садовая, 15, Москва</p>
+                <p>+7 (495) 123-45-67</p>
+            </div>
+            <div class="footer-col">
+                <h3>РЕЖИМ РАБОТЫ</h3>
+                <p>Пн-Пт: 9:00 – 21:00</p>
+                <p>Сб-Вс: 10:00 – 19:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Все права защищены</p>
+            <a href="#">Политика конфиденциальности</a>
+        </div>
+    </footer>
+</body>
 </html>
