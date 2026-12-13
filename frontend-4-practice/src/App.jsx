@@ -1,58 +1,156 @@
-// App — корневой компонент приложения.
-//
-// ЗАДАНИЕ
-// --------
-// Перенесите свою страницу выбора даты и времени из нативного JS
-// на React. У вас уже есть:
-//   - готовая вёрстка (HTML);
-//   - готовые стили (CSS);
-//   - рабочий код на нативном JS (валидация дат, рендер календаря,
-//     обработчики кликов, выбор слота).
-//
-// Теперь нужно то же самое сделать в React.
-//
-// ЧТО НУЖНО СДЕЛАТЬ
-// ------------------
-// 1. Разбить страницу на компоненты. Как именно — решайте сами.
-//    Обычно выделяют: шапку, подвал, календарь, сетку слотов,
-//    нижнюю панель.
-//
-// 2. Перенести вёрстку из HTML в JSX. Стили оставить как есть,
-//    просто положить их в тот же проект (например, в src/styles/
-//    или рядом с компонентами).
-//
-// 3. Заменить нативное состояние (переменные + прямые манипуляции
-//    с DOM) на useState. Какие именно данные должны жить в состоянии —
-//    подумайте сами. Скорее всего: текущий месяц, выбранный день,
-//    выбранное время, массив слотов.
-//
-// 4. Рендер календаря и слотов делать через JSX и .map(),
-//    без innerHTML и querySelector.
-//
-// 5. Обработчики кликов — через onClick прямо в JSX,
-//    без addEventListener.
-//
-// 6. Функции для работы с датами, которые вы уже написали
-//    на нативном JS (построение сетки календаря, сравнение дат,
-//    проверка «не раньше сегодня»), можно переиспользовать.
-//    Они чистые — не зависят от React. Создайте файл
-//    src/utils/date.js и перенесите их туда.
-//
-//
-// ПОДСКАЗКА
-// ---------
-// Если что-то не работает или непонятно, как перевести нативный
-// код на React — вернитесь к лекции. Там разбирались все
-// основные приёмы: состояние, пропсы, рендер списков, колбэки.
-//
-// Ниже — пустой каркас. Здесь можно начать писать.
+import { useState, useEffect } from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import ProgressBar from './components/ProgressBar';
+import Calendar from './components/Calendar';
+import TimeSlots from './components/TimeSlots';
+import BottomBar from './components/BottomBar';
+import { fetchToday, fetchSlots } from './api';
 
 function App() {
+  const [today, setToday] = useState(null);
+  const [loadingToday, setLoadingToday] = useState(true);
+  const [errorToday, setErrorToday] = useState(null);
+
+  const [currentMonth, setCurrentMonth] = useState(null);
+  const [currentYear, setCurrentYear] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedTime, setSelectedTime] = useState(null);
+
+  const [slots, setSlots] = useState([]);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [errorSlots, setErrorSlots] = useState(null);
+
+  useEffect(() => {
+    async function loadToday() {
+      try {
+        setLoadingToday(true);
+        setErrorToday(null);
+        const data = await fetchToday();
+        setToday(data);
+        setCurrentMonth(data.month);
+        setCurrentYear(data.year);
+        const initialDate = new Date(data.year, data.month, data.day);
+        initialDate.setHours(0, 0, 0, 0);
+        setSelectedDate(initialDate);
+      } catch (err) {
+        setErrorToday(err.message);
+      } finally {
+        setLoadingToday(false);
+      }
+    }
+    loadToday();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedDate) return;
+
+    let isCancelled = false;
+
+    async function loadSlots() {
+      try {
+        setLoadingSlots(true);
+        setErrorSlots(null);
+        const dateData = {
+          day: selectedDate.getDate(),
+          month: selectedDate.getMonth(),
+          year: selectedDate.getFullYear()
+        };
+        const data = await fetchSlots(dateData);
+        
+        if (!isCancelled) {
+          setSlots(data.slots);
+        }
+      } catch (err) {
+        if (!isCancelled) {
+          setErrorSlots(err.message);
+        }
+      } finally {
+        if (!isCancelled) {
+          setLoadingSlots(false);
+        }
+      }
+    }
+
+    loadSlots();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [selectedDate]);
+
+  const handleDayClick = (date) => {
+    setSelectedDate(date);
+    setSelectedTime(null);
+  };
+
+  const handlePrevMonth = () => {
+    if (currentMonth === 0) {
+      setCurrentMonth(11);
+      setCurrentYear(currentYear - 1);
+    } else {
+      setCurrentMonth(currentMonth - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (currentMonth === 11) {
+      setCurrentMonth(0);
+      setCurrentYear(currentYear + 1);
+    } else {
+      setCurrentMonth(currentMonth + 1);
+    }
+  };
+
+  if (loadingToday) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontSize: '24px', fontWeight: 'bold' }}>
+        Загрузка...
+      </div>
+    );
+  }
+
+  if (errorToday) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: 'red', fontSize: '20px' }}>
+        Ошибка загрузки данных: {errorToday}
+      </div>
+    );
+  }
+
   return (
-    <div>
-      {/* Начните отсюда. Например, разметьте .page, добавьте шапку,
-            основную область, подвал. */}
-    </div>
+    <>
+      <Header />
+      <main className="main">
+        <ProgressBar />
+        <section className="booking">
+          <h1 className="title">КОГДА ВАМ УДОБНО?</h1>
+          <div className="content">
+            <Calendar
+              today={today}
+              currentMonth={currentMonth}
+              currentYear={currentYear}
+              selectedDate={selectedDate}
+              onDayClick={handleDayClick}
+              onPrevMonth={handlePrevMonth}
+              onNextMonth={handleNextMonth}
+            />
+            <TimeSlots
+              slots={slots}
+              loading={loadingSlots}
+              error={errorSlots}
+              selectedTime={selectedTime}
+              onTimeSelect={setSelectedTime}
+            />
+          </div>
+          <BottomBar
+            selectedDate={selectedDate}
+            selectedTime={selectedTime}
+          />
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }
 
